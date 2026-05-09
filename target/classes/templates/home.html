@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MDLink - Home</title>
+</head>
+<body>
+  <h1>MDLink</h1>
+  <p>Home page (M3 demo)</p>
+
+  <div th:if="${error}">
+    <p style="color:red" th:text="${error}"></p>
+  </div>
+
+  <h2>Browse available slots</h2>
+  <form th:action="@{'/providers/' + ${defaultProviderId} + '/slots'}" method="get">
+    <label>Provider ID
+      <input name="providerId" type="hidden" th:value="${defaultProviderId}" />
+      <input type="text" th:value="${defaultProviderId}" disabled />
+    </label>
+    <br/>
+    <label>User ID
+      <input name="userId" type="number" th:value="${defaultUserId}" />
+    </label>
+    <br/>
+    <label>Date (YYYY-MM-DD)
+      <input name="date" type="text" th:value="${defaultDate}" />
+    </label>
+    <br/>
+    <button type="submit">View Available Slots</button>
+  </form>
+
+  <hr/>
+  <p>Demo data: providerId=1, userId=1, date=2026-03-12</p>
+</body>
+</html>

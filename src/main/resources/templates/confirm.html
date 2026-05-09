@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MDLink - Confirmation</title>
+</head>
+<body>
+  <h1>Confirmation</h1>
+  <p>Your appointment is booked.</p>
+
+  <p>
+    Appointment ID: <b id="appointmentId" th:text="${appointmentId}"></b>
+  </p>
+
+  <button type="button" onclick="sendConfirmation()">Send confirmation notification</button>
+  <pre id="notifyResult"></pre>
+
+  <p><a href="/">Back to Home</a></p>
+
+  <script>
+    async function sendConfirmation() {
+      const appointmentId = document.getElementById('appointmentId').textContent.trim();
+      const response = await fetch(`/appointments/${appointmentId}/notifications/confirmation`, {
+        method: 'POST'
+      });
+      const body = await response.json();
+      document.getElementById('notifyResult').textContent = JSON.stringify(body, null, 2);
+    }
+  </script>
+</body>
+</html>

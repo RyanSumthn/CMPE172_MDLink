@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MDLink - Available Slots</title>
+</head>
+<body>
+  <h1>Available Slots</h1>
+  <p>
+    Provider: <span th:text="${providerId}"></span>
+    | Date: <span th:text="${date}"></span>
+    | User: <span th:text="${userId}"></span>
+  </p>
+
+  <a href="/">Back to Home</a>
+
+  <h2>Slots</h2>
+  <table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Slot ID</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:if="${#lists.isEmpty(slots)}">
+        <td colspan="5">No available slots.</td>
+      </tr>
+      <tr th:each="s : ${slots}">
+        <td th:text="${s.slotId}"></td>
+        <td th:text="${s.startTime}"></td>
+        <td th:text="${s.endTime}"></td>
+        <td th:text="${s.status}"></td>
+        <td>
+          <a th:href="@{'/book?slotId=' + ${s.slotId} + '&userId=' + ${userId} + '&serviceId=1'}">Book</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>
